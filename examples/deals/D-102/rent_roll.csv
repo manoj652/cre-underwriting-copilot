@@ -1,0 +1,6 @@
+unit,tenant,sf,status,lease_end,monthly_rent,market_rent
+100,Northwind Analytics,36000,occupied,2028-02-29,96000.00,96000.00
+200,Cobalt Legal LLP,15000,occupied,2031-06-30,37500.00,37500.00
+300,Brightline Health,12000,occupied,2030-03-31,29000.00,29000.00
+400,Summit Insurance,8000,occupied,2027-09-30,20666.67,20666.67
+500,,14000,vacant,,,35000.00

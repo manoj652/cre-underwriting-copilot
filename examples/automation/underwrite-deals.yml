@@ -1,0 +1,29 @@
+# Example: underwrite deal packages the origination team drops in a shared folder.
+# Copy into .github/workflows/ of a private credit repository.
+name: Underwrite new deal packages
+
+on:
+  schedule:
+    - cron: "0 13-23 * * 1-5"   # hourly, US business hours (UTC)
+  workflow_dispatch:
+
+jobs:
+  service:
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      CREUW_HOME: ops-data
+      CREUW_CHECKERS: ${{ vars.CREUW_CHECKERS }}   # credit officers who may approve memos
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install "cre-underwriting-copilot[claude] @ git+https://github.com/manoj652/cre-underwriting-copilot"
+      # Each deal package (rent roll, T-12, request, offering memo) is a folder in ops-data/inbox.
+      - run: creuw watch ops-data/inbox --once
+      - run: creuw memos > memos.txt
+      - run: creuw verify-audit
+      - uses: actions/upload-artifact@v4
+        with: { name: credit-memos, path: "memos.txt\nops-data/audit.jsonl" }
+      # A named checker approves with `creuw approve` or POST /proposals/{id}/approve;
+      # approved memos appear in ops-data/outbox for the loan file.

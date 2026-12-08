@@ -1,0 +1,9 @@
+unit,tenant,sf,status,lease_end,monthly_rent,market_rent
+A,FreshCart Market,25000,occupied,2034-05-31,29166.67,29166.67
+1,Pine & Pour Cafe,5000,occupied,2027-06-30,10416.67,10416.67
+2,Quill Stationers,5000,occupied,2029-10-31,10833.33,10833.33
+3,Harbor Dental,5000,occupied,2030-08-31,12083.33,12083.33
+4,Brisk Fitness,5000,occupied,2031-01-31,10000.00,10000.00
+5,Lumen Optics,5000,occupied,2029-03-31,11666.67,11666.67
+6,Tandem Tailors,5000,occupied,2032-07-31,12500.00,12500.00
+7,,5000,vacant,,,11250.00
